@@ -1,32 +1,32 @@
-# Post-treatment Glioma Segmentation
+# Post-treatment glioma segmentation
 
-Code and frozen evaluation configuration for the cross-cohort evaluation of
+Selected, data-free analysis utilities for the retrospective evaluation of
 post-treatment glioma MRI segmentation and regional failure detection.
 
-## Scope
+## Included
 
-This repository contains code for:
+- `research_pipeline/confidence.py`: region-level confidence and failure-score utilities.
+- `research_pipeline/metrics.py`: reference-relative segmentation metrics.
+- `research_pipeline/reliability.py`: patient-weighted ranking and risk-coverage summaries.
+- `research_pipeline/test_core.py`: synthetic-data unit tests for core functions.
+- `research_pipeline/requirements-analysis.txt`: analysis dependencies.
 
-- segmentation inference using the three-run nnU-Net ensemble;
-- regional confidence scoring;
-- validation-frozen failure detection;
-- patient-level statistical analysis;
-- generation of tables and figures.
+The current release is intentionally limited to reusable analysis code. It
+does not include MRI data, masks, predictions, patient manifests, model
+checkpoints, training or inference scripts, server paths, logs, credentials,
+or private configuration files.
 
-## Data
+## Use and data
 
-This project uses the BraTS post-treatment glioma resources and the
-MU-Glioma Post collection. The original MRI data and reference annotations are
-not redistributed in this repository. Users must obtain the data directly from
-the official data providers and comply with their access and reuse terms.
+The functions require locally obtained data and are not a turnkey reproduction
+package. Obtain any datasets directly from their official providers and follow
+their access and reuse terms. No patient-level data are redistributed here.
 
-## Reproducibility
+Run the synthetic tests with:
 
-The repository will contain the analysis configuration, cohort manifests,
-software information, and scripts required to reproduce the reported
-evaluation, subject to access to the original datasets and model checkpoints.
+```bash
+python -m unittest discover -s research_pipeline -p 'test_*.py'
+```
 
-## License
-
-The source code is released under the MIT License. Dataset rights remain with
-the original data providers.
+The MIT license in this repository applies to the code. Dataset rights remain
+with the original providers.
